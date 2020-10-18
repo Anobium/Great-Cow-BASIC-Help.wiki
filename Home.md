@@ -1,1 +1,27 @@
-Welcome to the Great-Cow-BASIC-Help wiki!
+<div class="article" lang="en">
+
+<div class="titlepage">
+
+<div>
+
+<div>
+
+</div>
+
+<div>
+
+<div class="author">
+
+### <span class="firstname">The Great Cow BASIC development team @ 2020</span>
+
+</div>
+
+</div>
+
+</div>
+
+------------------------------------------------------------------------
+
+</div>
+
+</div>
