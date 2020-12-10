@@ -32,8 +32,7 @@ There are two ways that the 7 segment display routines can be set up.
 
 -   A pre 2020 method
     <a href="7_segment_displays_legacy" class="link" title="7 Segment Displays - Legacy">7 segment legacy method</a>
--   A revised method
-    <a href="7_segment_displays_tm1637" class="link" title="7 Segment Displays - TM1637">TM1637 method</a>
+-   A revised method <a href="" class="link">TM1637 method</a>
 
 </div>
 
@@ -46,7 +45,6 @@ There are two ways that the 7 segment display routines can be set up.
 
 \*Also, see \*
 <a href="7_segment_displays_legacy" class="link" title="7 Segment Displays - Legacy">7 segment legacy method</a>
-,
-<a href="7_segment_displays_tm1637" class="link" title="7 Segment Displays - TM1637">TM1637 method</a>
+, <a href="" class="link">TM1637 method</a>
 
 </div>

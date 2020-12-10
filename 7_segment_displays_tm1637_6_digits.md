@@ -6,7 +6,7 @@
 
 <div>
 
-##### <span id="7_segment_displays_tm1637"></span>7 Segment Displays - TM1637
+##### <span id="7_segment_displays_tm1637_6_digits"></span>7 Segment Displays - TM1637 6 Digits
 
 </div>
 
@@ -16,9 +16,9 @@
 
 <span class="strong">**Introduction**</span>
 
-The TM1637 disaplay module is used for displaying numbers on a keyboard
-matrix.   The matrix of LEDs consists of four 7- segment displays
-working together.  
+The TM1637 display module is used for displaying numbers on a keyboard
+matrix.   The matrix of LEDs consists of six 7- segment displays working
+together.  
 
 The TM1637 specification is
 
@@ -27,9 +27,21 @@ The TM1637 specification is
 -   Two wire interface
 -   Eight adjustable luminance levels
 -   3.3V/5V interface
--   Supports Four alpha-numeric digits
+-   Supports six alpha-numeric digits
 -   Operating current consumption: 80mA  
       
+
+</div>
+
+<span class="strong">**Using the TM1637 Display Module**</span>
+
+<div class="informalfigure">
+
+<div class="mediaobject" align="center">
+
+<img src="./images/TM1637_6d.gif" height="144" alt="graphic" />
+
+</div>
 
 </div>
 
@@ -131,9 +143,9 @@ The following will set the display.
 
   '---- main program --------
 
-    TMWrite4Dig (17, 16, 17, 16, 0) 'clear display
+    TMWrite6Dig (17, 16, 17, 16, 0) 'clear display
       wait 2 s
-    TMWrite4Dig (17, 16, 17, 16, 10,0) '- -
+    TMWrite6Dig (17, 16, 17, 16, 10,0) '- -
       wait 2 s
     TMchar_Bright = 10
 ```
