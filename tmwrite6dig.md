@@ -26,7 +26,7 @@ Available on all microcontrollers.
 
 <span class="strong">**Explanation:**</span>
 
-C• Command defines each digit (left to right) as 0 to 9 or 0x00 to 0x0F
+Command defines each digit (left to right) as 0 to 9 or 0x00 to 0x0F
 (15). Additionally 0x10 (16) is a blank, 0x11 (17) is a minus sign, 0x12
 (18) is a degree sign, 0x13 (19) is a bracket and 0x14 (20) is a
 question mark.
