@@ -18,6 +18,9 @@
 
 ``` screen
     ProgramRead (location, store)
+
+    or for the 18FxxQ41 family of chips use:
+    PFMRead (location, store)
 ```
 
 <span class="strong">**Command Availability:**</span>

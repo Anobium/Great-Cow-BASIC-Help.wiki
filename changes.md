@@ -15,7 +15,8 @@
 
 </div>
 
-<span class="strong">**Formal Release of &lt;&gt;**</span>
+<span class="strong">**Formal Release of Great Cow Basic Compiler
+v0.98.07 RC36**</span>
 
   
 
@@ -31,13 +32,13 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><p>ASCIIDOCs rendered</p></td>
-<td style="text-align: center;"><p>2020-12-24<br />
-08:16:57 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2021-01-03<br />
+10:35:36 GMT Standard Time</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><p>Master ToC information</p></td>
-<td style="text-align: center;"><p>2020-12-24<br />
-08:16:52 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2021-01-03<br />
+10:31:12 GMT Standard Time</p></td>
 </tr>
 </tbody>
 </table>
@@ -83,6 +84,8 @@
 -   Add LCD\_VARIANTS section to support LCD\_VARIANT
 -   Added Pi & ARM section
 -   Added TM1637 7-Segment section
+-   Moved PROGMEM section from EEPROM to specific section
+-   Added Line Continuation section
 
 </div>
 
