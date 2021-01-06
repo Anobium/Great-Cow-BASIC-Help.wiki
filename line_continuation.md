@@ -26,7 +26,7 @@ an identifier or keyword. It MUST be separated with at least <span
 class="strong">**one space**</span> character, otherwise it would be
 treated as part of the identifier or keyword.
 
-<span class="strong">**Example:**</span>
+<span class="strong">**Example 1:**</span>
 
 ``` screen
     #CHIP 18f27k42
@@ -65,5 +65,31 @@ This example will print on the serial terminal the string "one two three
 four five six seven eight nine ten eleven twelve thirteen fourteen
 fifteen sixteen seventeen eighteen nineteen twenty twentyOne twentyTwo
 twentyThree twentyFour twentyFive"
+
+<span class="strong">**Example 2:**</span>
+
+``` screen
+    Sub Aiguillages (In voie_principale As Byte, _
+                     In voie_marchandises As Byte, _
+                     In voie_gravier As Byte)
+
+        ' code segment
+        ' code segment
+        ' code segment
+
+    End Sub
+```
+
+This example improves the layout of definition of the sub-routine.
+
+<span class="strong">**Example 3:**</span>
+
+``` screen
+ #DEFINE Ouvrir_voie_marchandises Aiguillages _
+              (0, Marche_avant, Marche_arriere)
+```
+
+This example creates a constants over two lines. This improves
+readability.
 
 </div>

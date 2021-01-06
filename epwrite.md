@@ -54,6 +54,6 @@ written to the EEPROM, and can be a value or a variable.
 ```
 
 <span class="strong">**For more help, see
-<a href="epread" class="link" title="EPRead">EPRead</a>**</span>
+<a href="epread" class="link" title="EPRead">EPRead</a>,<a href="lookup_tables" class="link" title="Lookup Tables">Creating EEProm data from a Lookup Table</a>**</span>
 
 </div>
