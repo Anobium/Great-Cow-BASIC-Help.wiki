@@ -15,7 +15,8 @@
 
 </div>
 
-<span class="strong">**Formal Release of &lt;&gt;**</span>
+<span class="strong">**Formal Release of Great Cow Basic Compiler
+v0.98.07 RC39**</span>
 
   
 
@@ -31,13 +32,13 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><p>ASCIIDOCs rendered</p></td>
-<td style="text-align: center;"><p>2021-01-06<br />
-16:06:31 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2021-02-10<br />
+17:20:58 GMT Standard Time</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><p>Master ToC information</p></td>
-<td style="text-align: center;"><p>2021-01-03<br />
-10:31:12 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2021-02-09<br />
+13:16:21 GMT Standard Time</p></td>
 </tr>
 </tbody>
 </table>
