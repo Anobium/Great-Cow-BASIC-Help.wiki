@@ -32,8 +32,8 @@ v0.98.07 RC39**</span>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><p>ASCIIDOCs rendered</p></td>
-<td style="text-align: center;"><p>2021-02-10<br />
-17:20:58 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2021-02-14<br />
+18:17:01 GMT Standard Time</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><p>Master ToC information</p></td>
