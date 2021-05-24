@@ -34,15 +34,15 @@ Cow BASIC can currently use:
 
 <div class="informaltable">
 
-| <span class="strong">**Variable type**</span> | <span class="strong">**Information that this variable can store**</span> | <span class="strong">**Example uses for this type of variable**</span> |
-|:----------------------------------------------|:-------------------------------------------------------------------------|:-----------------------------------------------------------------------|
-| Bit                                           | A bit (0 or 1)                                                           | Flags to track whether or not a piece of code has run                  |
-| Byte                                          | A whole number between 0 and 255                                         | General purpose storage of data, such as counters                      |
-| Word                                          | A whole number between 0 and 65535                                       | Storage of extra large numbers                                         |
-| Integer                                       | A whole number between -32768 and 32767                                  | Anything where a negative number will occur                            |
-| Long                                          | A whole number between 0 and 2<sup>32</sup> (4.29 billion)               | Storing very, very big numbers                                         |
-| Array                                         | A list of whole numbers ranging from 0 to 255                            | Logs of sensor readings                                                |
-| String                                        | A series of letters, numbers and symbols.                                | Messages that are to be shown on a screen                              |
+| <span class="strong">**Variable type**</span> | <span class="strong">**Information that this variable can store**</span>     | <span class="strong">**Example uses for this type of variable**</span> |
+|:----------------------------------------------|:-----------------------------------------------------------------------------|:-----------------------------------------------------------------------|
+| Bit                                           | A bit (0 or 1)                                                               | Flags to track whether or not a piece of code has run                  |
+| Byte                                          | A whole number between 0 and 255                                             | General purpose storage of data, such as counters                      |
+| Word                                          | A whole number between 0 and 65535                                           | Storage of extra large numbers                                         |
+| Integer                                       | A whole number between -32768 and 32767                                      | Anything where a negative number will occur                            |
+| Long                                          | A whole number between 0 and 2<sup>32</sup> (4.29 billion)                   | Storing very, very big numbers                                         |
+| Array                                         | A list of whole numbers, each of which may be a byte, word, integer, or long | Logs of sensor readings                                                |
+| String                                        | A series of letters, numbers and symbols.                                    | Messages that are to be shown on a screen                              |
 
 </div>
 
@@ -78,15 +78,15 @@ Great Cow BASIC support bitwise assignments s follows:
     portc.0 = !porta.1  'set a single bit to the value of another bit
 ```
 
-You can also use a shift function. As in other languages, by using the
-Shift Function FnLSL. AN example is:
+The function `FnLSL` performs the shift operation found in other
+languages. Here is an example:
 
 ``` screen
     MyVar = FnLSL( 1, BitNum)`  is Equivalent to `MyVar = 1<<BitNum`
 ```
 
 To set a bit of a port and to prevent glitches during operations, use
-`#option volatile` as folllows.
+`#option volatile` as folllows:
 
 ``` screen
     'add this option for a specific port.
@@ -96,27 +96,27 @@ To set a bit of a port and to prevent glitches during operations, use
     portc.0 = !porta.1
 ```
 
-To set a bit of a port or variable. Encapsulate it in the SetWith
-method, this also eliminates any glitches during the update, use this
-method.
+To set a bit of a port or variable, encapsulate it in the `SetWith`
+method. Using this method also eliminates any glitches during the
+update.
 
 ``` screen
     SetWith(MyPORT, MyPORT OR FnLSL( 1, BitNum))
 ```
 
-To clear a bit of a port, use this method.
+To clear a bit of a port, use this method:
 
 ``` screen
     MyPORT = MyPORT AND NOT FnLSL( 1, BitNum))
 ```
 
-To set a bit within an array, use this method.
+To set a bit within an array, use this method:
 
 ``` screen
     video_buffer_A1(video_adress) = video_buffer_A1(video_adress) OR FnLSL( 1, BitNum)
 ```
 
-To set a bit within a variable, use this method.
+To set a bit within a variable, use this method:
 
 ``` screen
     Dim my_variable as byte
@@ -158,11 +158,11 @@ of a specific chip.
 You cannot store a string 20 characters long in a chip with 16 bytes of
 RAM.
 
-To change the default string size handled internally by the Great Cow
-BASIC compiler you add increase/decrease the default string size
+You can change the default string size handled internally by the Great
+Cow BASIC compiler by changing the `STRINGSIZE` constant:
 
 ``` screen
-    'To define the default string size as the follows constant.
+    'set the default string to 24 bytes
     #define STRINGSIZE 24
 ```
 
@@ -185,36 +185,38 @@ To place quotation marks (" ") in a string of text. For example:
     She said, "You deserve a treat!"
 ```
 
-Use the following method to show the string with the insertion of two
-quotation marks in a row as an embedded quotation mark. These two
-examples apply to all output methods like HerPrint, Print etc.
+To place quotation marks (") in a string of text, use two quotation
+marks in a row instead of one for each quote mark. The following example
+shows two ways of printing `She said, "You deserve a treat!"`. This
+technique works for all output methods (HSerPrint, Print, etc.)
 
 ``` screen
-    hserprint "She said, ""You deserve a treat!"" "
+    HSerPrint "She said, ""You deserve a treat!"" "
 
-    dim myString as string * 39
+    Dim myString As String * 39
     myString = "She said, ""You deserve another treat!"" "
-    hserprint myString
+    HSerPrint myString
 ```
 
 <span class="strong">**Variable Aliases**</span>
 
 Some variables are aliases, which are used to refer to memory locations
 used by other variables. These are useful for joining predefined byte
-variable together to form word variables.
+variables together to form a word variable.
 
-Alias are not like pointers in many languages - they must always refer
+Aliases are not like pointers in many languages - they must always refer
 to the same variable or variables and cannot be changed.
 
-When setting register/variable bit ( i.e
+When setting a register/variable bit ( i.e
 my\_variable.my\_bit\_address\_variable ) and using a alias for the
-my\_variable then you must ensure the bytes that construct the variable
-are consective.   The coding approach should be to DIMension the
-variable (long/integer or word ) first then create the byte aliases, as
-follows:
+variable then you must ensure the bytes that construct the variable are
+consective.
+
+The coding approach should be to DIMension the variable (word, integer,
+or long) first, then create the byte aliases:
 
 ``` screen
-     Dim my_variable as LONG
+      Dim my_variable as LONG
         Dim ByteOne   as Byte alias my_variable_E
         Dim ByteTwo   as Byte alias my_variable_U
         Dim ByteThree as Byte alias my_variable_H
@@ -226,15 +228,14 @@ follows:
         'set the bit in the variable
         my_variable.my_bit_address_variable = 1
 
-        'then, use the four byte varialbles as you need to.
+        'then, use the four byte variables as you need to.
 ```
 
-To set a series of registers it recommended to use the following coding
-method.   If the target regiesters are not consective.   Use the a mask
-variable then apply to the register.  
+To set a series of registers that are not consecutive, it is recommended
+to use a mask variable then apply it to the registers:
 
 ``` screen
-     Dim my_variable as LONG
+      Dim my_variable as LONG
         Dim my_bit_address_variable as Byte
         my_bit_address_variable = 23
 
@@ -249,24 +250,21 @@ variable then apply to the register.  
 
 <span class="strong">**Casting**</span>
 
-Casting changes the type of a variable or value. Placing the type that
-the value should be converted to in square brackets will tell the
-compiler to convert it. For example, this will cause two byte variables
-to be treated as word variables by the addition code:
+Casting changes the type of a variable or value. To tell the compiler to
+perform a type conversion, put the desired type in square brackets
+before the variable. The following example will cause two byte variables
+added together to be treated as a word variable.
 
 ``` screen
     Dim MyWord As Word
     MyWord = [word]ByteVar + AnotherByteVar
 ```
 
-Why do this? If there are no casts, then Great Cow BASIC will add the
-two values using the byte addition code, and then convert the result to
-a word to store in `MyWord`. Suppose that `ByteVar` is 150, and
-`AnotherByteVar` is 231. When added, this will come to 381 - which will
-overflow, leaving 125 in the result. However, when the cast is added,
-Great Cow BASIC will treat `ByteVar` as if it were a word, and so will
-use the word addition code. This will cause the correct result to be
-calculated.
+Why do this? Suppose that `ByteVar` is 150, and `AnotherByteVar` is 231.
+When added, this will come to 381 - which will overflow, leaving 125 in
+the result. However, when the cast is added, Great Cow BASIC will treat
+`ByteVar` as if it were a word, and so will use the word addition code.
+This will cause the correct result to be calculated.
 
 It is good practice to cast when calculating an average:
 
@@ -274,7 +272,7 @@ It is good practice to cast when calculating an average:
     MyAverage = ([word]Value1 + Value2) / 2
 ```
 
-It’s also possible to cast the second value:
+It’s also possible to cast the second value instead of the first:
 
 ``` screen
     MyAverage = (Value1 + [word]Value2) / 2
@@ -283,12 +281,12 @@ It’s also possible to cast the second value:
 The result will be exactly the same.
 
   
-Doing things to individual bits of variables see,
+To apply operations to individual bits of variables see,
 <a href="set" class="link" title="Set">Set</a>,
 <a href="rotate" class="link" title="Rotate">Rotate</a>  
   
 
-Checking variables and doing different things based on their value, see
+To check variables and apply logic based on their value, see
 <a href="if" class="link" title="If">If</a>,
 <a href="do" class="link" title="Do">Do</a>,
 <a href="for" class="link" title="For">For</a>,

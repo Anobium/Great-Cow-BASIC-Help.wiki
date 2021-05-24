@@ -119,6 +119,81 @@ table.
 
      
 
+<span class="emphasis">*Data values as Strings*</span>
+
+Strings can be defined.  Strings are delimited by double quotes.    The
+following examples show the methods.
+
+Any ASCII characters between any two " " (double quotes) will be
+converted to table data.   Also see ASCII escape codes.
+
+A source string can be one string per line or comma separated strings,
+therefore, on the same line.
+
+Simple Example 1.
+
+``` screen
+    Table Test_1
+     "ABCDEFGHIJ"
+    End Table
+```
+
+Simple Example 2.
+
+``` screen
+    '
+    Table  MnuTxt_1  'Home disp
+       "  Display_1    Display_2    Display_3  "
+    End Table
+
+    Table MnuTxt_2   'Main Menu
+     "1: Display"       ' Main1
+     "2: System Setup"  ' Main2
+     "3: Config 1"      ' Main3
+     "4: Config 2"      ' Main4
+     "5: Data Log"      ' Main5
+     "6: Diagnostic"    ' Main6
+     "7: Help+"         ' Main7
+    End Table
+```
+
+The following 2 table lines produce the same table data.
+
+``` screen
+    "String1","String2", "String3"
+    "String1String2String3"
+```
+
+And, the following 3 table lines produce the same table data.
+
+``` screen
+    "String1"
+    "String2"
+    "String3"
+```
+
+<span class="emphasis">*ASCII Escape code*</span>
+
+Accepted escape strings are shown in the table below.
+
+<div class="informaltable">
+
+| Escape sequence | Meaning                                       |
+|:----------------|:----------------------------------------------|
+| \\a             | beep                                          |
+| \\b             | backspace                                     |
+| \\f             | formfeed                                      |
+| \\l or \\n      | newline                                       |
+| \\r             | carriage return                               |
+| \\t             | tab                                           |
+| \\0             | Nul value, equates to ASCII 0. Same as \\&000 |
+| \\&nnn          | ascii char in decimal                         |
+| \\\\            | backslash                                     |
+| \\"             | double quote                                  |
+| \\'             | single quote                                  |
+
+</div>
+
 <span class="strong">**Using Lookup Tables**</span>
 
 First, the table must be created. The code to create a lookup table is

@@ -18,15 +18,15 @@
 
 ``` screen
     For Variables > 1 byte:
-    Dim variable[, variable2 [, variable3 ]] [As type ] [Alias othervar [, othervar2 ]]
+    Dim variable[, variable2 [, variable3]] [As type] [Alias othervar [, othervar2]]
 
     'or
 
-    Dim variable[, variable2 [, variable3 ]] [As type ] [At location ]
+    Dim variable[, variable2 [, variable3]] [As type] [At location]
 
 
     For Arrays:
-    Dim array(size) [At location]
+    Dim array(size) [As type] [At location]
 ```
 
 <span class="strong">**Explanation:**</span>
@@ -48,11 +48,9 @@ size is determined by the parameter `size` is dynamically allocated by
 the compiler and depends on the specific chip used, as well as the
 complexity of the program.
 
-The limit on array size varies dependent on the chip type. The 12F/16F
-series of chips the array limit is 80 elements. For the Atmel AVR or an
-18F there is no limit other than free RAM however Great Cow BASIC limits
-the array size to 10,000 elements. If a memory limit is reached, the
-compiler will give an error message.
+The limit on array size varies dependent on the chip type. See the <span
+class="strong">**Maximum Array Size**</span> section in
+<a href="" class="link">Arrays</a> for more information.
 
 `type` specifies the type of variable that is to be created. Different
 variable types can hold values over different ranges, and use different
@@ -89,7 +87,7 @@ in RAM.  \`At\` is mutually exclusive to `Alias` and therefore `At` and
 <span class="strong">**Example:**</span>
 
 ``` screen
-    'This program will set up an array, and a word variable
+    'This program will set up a array of ten bytes and a word variable
 
     dim DataList(10)
     dim Reading as word

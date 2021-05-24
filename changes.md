@@ -15,8 +15,7 @@
 
 </div>
 
-<span class="strong">**Formal Release of Great Cow Basic Compiler
-v0.98.07 RC39**</span>
+<span class="strong">**Formal Release of &lt;&gt;**</span>
 
   
 
@@ -32,13 +31,13 @@ v0.98.07 RC39**</span>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><p>ASCIIDOCs rendered</p></td>
-<td style="text-align: center;"><p>2021-02-14<br />
-18:17:01 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2021-05-24<br />
+13:25:43 GMT Summer Time</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><p>Master ToC information</p></td>
-<td style="text-align: center;"><p>2021-02-09<br />
-13:16:21 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2021-03-26<br />
+11:08:24 GMT Standard Time</p></td>
 </tr>
 </tbody>
 </table>
@@ -86,6 +85,8 @@ v0.98.07 RC39**</span>
 -   Added TM1637 7-Segment section
 -   Moved PROGMEM section from EEPROM to specific section
 -   Added Line Continuation section
+-   Added ST7789 GLCD section
+-   Added VarxBin string sections
 
 </div>
 

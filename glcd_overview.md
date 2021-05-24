@@ -128,10 +128,10 @@ commencing your project.
 <td style="text-align: left;"><p>2.8 Inch or 3.2 Inch</p></td>
 <td style="text-align: left;"><p>320 * 240</p></td>
 <td style="text-align: left;"><p>Medium</p></td>
-<td style="text-align: left;"><p>Color</p></td>
-<td style="text-align: left;"><p>TFT LCD</p></td>
+<td style="text-align: left;"><p>Color TFT</p></td>
 <td style="text-align: left;"><p>SPI PIC and AVR: Hardware and software SPI</p></td>
 <td style="text-align: left;"><p>Typically operates at VCC 5. Always check voltage specifications</p></td>
+<td style="text-align: left;"><p>+VCC from 2.7 to 5. Always check voltage specifications</p></td>
 <td style="text-align: left;"><p>Very nice display.</p></td>
 <td style="text-align: left;"><p>SPI requires 4 ports plus 2 ports. Typically 6 in total.</p></td>
 <td style="text-align: left;"><p>Good for cost and performance</p></td>
@@ -427,6 +427,20 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>Typically operates at VCC 3.3. Always check voltage specifications</p></td>
 <td style="text-align: left;"><p>SPI requires typically 6 in total.</p></td>
 <td style="text-align: left;"><p>Very good color e-Paper displays, excellent value for money Display can operate in text mode only for low RAM microcontrollers using SRAM solution.</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>25</p></td>
+<td style="text-align: left;"><p>ST7789</p></td>
+<td style="text-align: left;"><p>2.0 Inch</p></td>
+<td style="text-align: left;"><p>240 * 240</p></td>
+<td style="text-align: left;"><p>Medium</p></td>
+<td style="text-align: left;"><p>Color TFT</p></td>
+<td style="text-align: left;"><p>SPI PIC and AVR: Hardware and software SPI</p></td>
+<td style="text-align: left;"><p>Typically operates at 3v3. Always check voltage specifications</p></td>
+<td style="text-align: left;"><p>+VCC from 3v3. Always check voltage specifications</p></td>
+<td style="text-align: left;"><p>Very nice display.</p></td>
+<td style="text-align: left;"><p>SPI requires 3 ports (data, clock &amp; command/data) plus 1 port ( reset ). Typically 4 in total.</p></td>
+<td style="text-align: left;"><p>Good for cost and performance</p></td>
 </tr>
 </tbody>
 </table>
