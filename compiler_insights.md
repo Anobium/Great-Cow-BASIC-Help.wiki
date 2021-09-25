@@ -53,12 +53,12 @@ The TRIS cache is a byte variable called TRISIO. The TRISIO cache is
 required as TRIS is a write-only register.
 
 All ports default to input ( where all TRIS bits to 1) on reset.
-Therefore, this is assummed to be the value 255.
+Therefore, this is assumed to be the value 255.
 
 TRISIO is updated when required by the user code and then used in the
 writing to the correct register.
 
-The example user code and the assiocated assembly shows TRISIO cache in
+The example user code and the associated assembly shows TRISIO cache in
 use. This method complies with datasheet.
 
 User Code
@@ -128,6 +128,136 @@ is not selected.
     ;osccon type is 100
       movlw 96
       banksel OSCCON1
+```
+
+<span class="strong">**Constants, variables, subs and function and
+labels**</span>
+
+Great Cow BASIC uses a single namespace. A namespace is the set of names
+used to identify and refer to objects of various kinds.   In Great Cow
+BASIC these can be constants, variables, methods, and labels.  Wwhere a
+label is a true label like the start of sub, function or macro.   A
+namespace ensures that all of a given set of objects have unique names
+so that they can be identified.   This organises constants, variables,
+methods, labels etc into a single list - the single namespace.
+
+The namespace includes all libraries and source Great Cow BASIC source
+files.    If using MPASM this expands to chip specific INF file.   If
+using PICAS then all of the PICAS toolchain including non-chip specific
+files.   There are changes already in place to resolve this issue for
+PICAS as HEX and LINE are reserved with PICAS toolchain and these
+conflict with Great Cow BASIC methods.   These are automatically
+resolved by the Great Cow BASIC compiler.
+
+So, given that a constants, variables, methods, labels etc are number,
+the compiler does not know if that is a constant, a variable, a method,
+or a call to a label. Some are use cases using a constant called
+`NORMAL` follow.   `NORMAL` is defined as a constant with `0`.  
+
+\#1. Code segment
+
+``` screen
+  #DEFINE NORMAL 0
+  CALL Normal
+```
+
+The compiler will issue no error.   The compiler will assume the
+following and will do as instructed.   Call normal - this calls normal
+which has a value of 0
+
+Resulting ASM
+
+``` screen
+  ;CALL Normal
+  call 0
+```
+
+\#2. Code segment
+
+``` screen
+  #DEFINE NORMAL 0
+  CALL Normal()
+```
+
+The compiler will issue no error.   The compiler will assume the
+following and will do as instructed.   Call normal() - this calls normal
+which has a value of 0
+
+Resulting ASM
+
+``` screen
+    ;CALL Normal()
+    call 0
+```
+
+\#3. Code segment
+
+``` screen
+  #DEFINE NORMAL 0
+  Normal
+```
+
+The compiler will issue an error message.   The compiler will try to
+resolve the constant normal to a sub but it cannot as it is a value of
+0.
+
+Resulting ASM
+
+``` screen
+    ;Normal
+    0 ;?F1L8S0I8?
+```
+
+\#4. Code segment
+
+``` screen
+  #DEFINE NORMAL 0
+  Normal()
+```
+
+The compiler will issue an error message.   The compiler will try to
+resolve the constant normal to a sub but it cannot as it is a value of
+0.
+
+Resulting ASM
+
+``` screen
+    ;Normal()
+    0() ;?F1L8S0I8?
+```
+
+\#5. Code segment
+
+``` screen
+  #DEFINE NORMAL 0
+  Normal = 1
+```
+
+The compiler will issue an error message.   This tries to assign a value
+to the object.
+
+Resulting ASM
+
+``` screen
+  ;Normal = 1
+  0 = 1
+```
+
+\#6. Code segment
+
+``` screen
+  #DEFINE NORMAL 0
+  Goto normal
+```
+
+The compiler will not issue an error message.   The compiler will `goto`
+(same for `jmp`) to the value of the object.
+
+Resulting ASM
+
+``` screen
+    ;goto Normal
+    goto 0
 ```
 
 </div>

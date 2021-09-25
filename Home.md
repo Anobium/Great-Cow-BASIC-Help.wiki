@@ -12,7 +12,7 @@
 
 <div class="author">
 
-### <span class="firstname">The Great Cow BASIC development team @ 2020</span>
+### <span class="firstname">The Great Cow BASIC development team @ 2021</span>
 
 </div>
 

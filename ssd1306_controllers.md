@@ -321,7 +321,7 @@ with the built in commands of Great Cow BASIC using Full Mode GLCD
 
     GLCDCLS
     GLCDPrint 0, 0, "Great Cow BASIC"
-    GLCDPrint (0, 16, "Anobium 2015")
+    GLCDPrint (0, 16, "Anobium 2021")
 
     wait 3 s
     GLCDCLS
@@ -405,7 +405,7 @@ program.
     'But it is allowed to use GLCD_Open_PageTransaction 0,7 to show the full screen update
     GLCD_Open_PageTransaction 0,7
        GLCDPrint 0, 0, "Great Cow BASIC"
-       GLCDPrint (0, 16, "Anobium 2019")
+       GLCDPrint (0, 16, "Anobium 2021")
     GLCD_Close_PageTransaction
     wait 3 s
     DO forever
@@ -529,7 +529,7 @@ with 128 \* 32 pixel support.
 
     GLCDCLS
     GLCDPrint 0, 0, "Great Cow BASIC"
-    GLCDPrint (0, 16, "Anobium 2019")
+    GLCDPrint (0, 16, "Anobium 2021")
 ```
 
   

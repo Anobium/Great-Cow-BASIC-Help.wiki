@@ -139,7 +139,7 @@ settings to make this program work with your configuration.  
 
     ccount = 0
     CLS
-    print "GCBasic 2020"
+    print "GCBasic 2021"
     locate 1,0
     print "DS18B20 Demo"
     wait 2 s

@@ -198,7 +198,7 @@ save 149 bytes of program memory.
     '''  IDE: GCB@SYN
     '''
     '''  Board: Xpress Evaluation Board
-    '''  Date: 13.3.2016
+    '''  Date: 13.3.2021
     '''
 
 
@@ -304,6 +304,8 @@ save 149 bytes of program memory.
 
 <span class="strong">**2. Adapt the ADC configuration**</span>
 
+Example 1:
+
 The following example will set the specific register bits. The
 instruction will be added to the compiled code.
 
@@ -325,6 +327,62 @@ acquisition delay.
   bcf ADCON,2
   banksel ANSELA
   bsf ANSELA,0
+```
+
+Example 2:
+
+The following example can be used to change the ADMUX to support a
+sensor on ADC4.
+
+This supports reading the internal temperature sensor on the ATTINY85. 
+  This method will work on other similar chips.    Please refer the chip
+specific datasheet.
+
+This will call a macro to change the ADMUX to read the ATTINY85 internal
+temperature sensor, set the reference voltage to 1v1 and then wait 100
+ms.
+
+``` screen
+    #define ADREADPREREADCOMMAND ATTINY85ReadInternalTemperatureSensor
+
+    Macro ATTINY85ReadInternalTemperatureSensor
+    /*
+    17.12 of the datasheet
+    The temperature measurement is based on an on-chip temperature sensor that is coupled to a single ended ADC4
+    channel. Selecting the ADC4 channel by writing the MUX[3:0] bits in ADMUX register to 1111 enables the temperature sensor. The internal 1.1V reference must also be selected for the ADC reference source in the
+    temperature sensor measurement. When the temperature sensor is enabled, the ADC converter can be used in
+    single conversion mode to measure the voltage over the temperature sensor.
+    The measured voltage has a linear relationship to the temperature as described in Table 17-2 The sensitivity is
+    approximately 1 LSB / ?C and the accuracy depends on the method of user calibration. Typically, the measurement
+    accuracy after a single temperature calibration is ±10?C, assuming calibration at room temperature. Better
+    accuracies are achieved by using two temperature points for calibration.
+    */
+      IF ADReadPort=4 then
+          ADMUX = ( ADMUX and 0X20 ) or 0X8F
+          wait 100 ms
+      End if
+
+    End Macro
+```
+
+This will generate the following ASM.
+
+``` screen
+    ;ADREADPREREADCOMMAND  'adds user code below
+      lds SysCalcTempA,ADREADPORT
+      cpi SysCalcTempA,4
+      brne  ENDIF2
+      ldi SysTemp2,32
+      in  SysTemp3,ADMUX
+      and SysTemp3,SysTemp2
+      mov SysTemp1,SysTemp3
+      ldi SysTemp2,143
+      or  SysTemp1,SysTemp2
+      out ADMUX,SysTemp1
+      ldi SysWaitTempMS,100
+      ldi SysWaitTempMS_H,0
+      rcall Delay_MS
+    ENDIF2:
 ```
 
 </div>

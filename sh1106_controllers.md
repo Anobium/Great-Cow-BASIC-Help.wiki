@@ -212,7 +212,7 @@ the built in commands of Great Cow BASIC.
 
     GLCDCLS
     GLCDPrint 0, 0, "Great Cow BASIC"
-    GLCDPrint (0, 16, "Anobium 2016")
+    GLCDPrint (0, 16, "Anobium 2021")
 
     wait 3 s
     GLCDCLS
@@ -289,7 +289,7 @@ The use Low Memory Mode GLCD the two defines
     GLCDCLS
     GLCD_Open_PageTransaction 0,7
        GLCDPrint 0, 0, "Great Cow BASIC"
-       GLCDPrint (0, 16, "Anobium 2019")
+       GLCDPrint (0, 16, "Anobium 2021")
     GLCD_Close_PageTransaction
     wait 3 s
     GLCDCLS

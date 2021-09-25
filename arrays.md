@@ -17,13 +17,13 @@
 <span class="strong">**About Arrays**</span>
 
 An array is a special type of variable - one which can store several
-values at once. It is essentially a list of numbers in which each one
+values at once.  It is essentially a list of numbers in which each one
 can be addressed individually through the use of an "index".
 
-The numbers can be bytes (the default), longs, integers, or words. The
+The numbers can be bytes (the default), longs, integers, or words.   The
 index is a value in brackets immediately after the name of the array.
 
-All the numbers stored in an array must be of the same type. For
+All the numbers stored in an array must be of the same type.   For
 instance, you cannot store bytes and words in the same array.
 
 Examples of array names are:
@@ -65,11 +65,14 @@ line of code. This short example shows how:
 ```
 
 When using this method above element 0 of the array TestVar will be set
-to the number of items in the list, which in this case is 9. Each
+to the number of items in the list, which in this case is 9.   Each
 element of the array will then be loaded with the corresponding value in
 the list - so in the example, TestVar(1) will be set to 1, TestVar(2) to
-2, and so on. Element 0 will only be set to number of items in the array
-when using this method up to 48 data elements.
+2, and so on.   Element 0 will only be set to number of items in the
+array when using this method.   For microcontrollers with less than 2048
+bytes of RAM the limit is 250 elements or the array cannot exceed the
+microcontrollers RAM size.   For microcontrollers with more than 2048
+bytes of RAM the limit is 255 elements.
 
 This only works for <span class="strong">**byte**</span> arrays,
 however. For arrays of type `integer`, `word`, or `long`, each element
@@ -95,9 +98,9 @@ If each element has the same value, this can be shortened using a loop:
 
 <span class="strong">**Array Length**</span>
 
-Element 0 should not be used to obtain the length of the array. Element
-0 will only be a consistent with respect to the length of the array when
-the array is set as shown above.
+Element 0 should not be used to obtain the length of the array.  
+Element 0 will only be a consistent with respect to the length of the
+array when the array is set as shown above.
 
 The correct method is to use a constant to set the array size and use
 the constant within your code to obtain the array length.
@@ -125,11 +128,11 @@ RAM, and the data type of `test_array` to the data type to be stored in
 the array.
 
 The data type of `imaxscope` must be set to match the size of the
-constant `MAXSCOPE`. If `MAXSCOPE` ⇐ 255, `imaxscope` should be a byte.
-If `MAXSCOPE` &gt; 255, `imaxscope` should be a word.
+constant `MAXSCOPE`. If `MAXSCOPE` ⇐ 255, `imaxscope` should be a
+byte.   If `MAXSCOPE` &gt; 255, `imaxscope` should be a word.
 
 If the array is too large to fit, the compiler will issue an error
-message. Reduce MAXSCOPE until the error message is not issued. The
+message.   Reduce MAXSCOPE until the error message is not issued.   The
 largest `MAXSCOPE` value without an error message is the largest useable
 array of this type for this chip.
 
@@ -155,20 +158,20 @@ If a memory limit is reached, the compiler will issue an error message.
 <span class="strong">**Get the most from the available memory**</span>
 
 Array RAM usage is determined by the architecture of the chip type.
-Getting most out of the available memory is determined by the allocation
-of the array within the available banks of memory.
+  Getting most out of the available memory is determined by the
+allocation of the array within the available banks of memory.
 
 An example is an array of 6 or 7 bytes when there is only 24 bytes of
-RAM and the 24 bytes is split across multiple memory banks. Assume in
+RAM and the 24 bytes is split across multiple memory banks.   Assume in
 this example that 18 bytes have allocated to other variables and there
-is 29 bytes total available. An array of 6 bytes will fit into the free
-space in one bank, but the array of 7 will not.
+is 29 bytes total available.   An array of 6 bytes will fit into the
+free space in one bank, but the array of 7 will not.
 
 Great Cow BASIC currently cannot split an array over banks, so if there
 are 6 bytes free in one bank and 5 in another, you cannot have an array
-of 7 bytes. This would be very hard to do efficiently on 12F/16F as
+of 7 bytes.    This would be very hard to do efficiently on 12F/16F as
 there would be a series of special function registers in the middle of
-the array when using a 12F or 16F. This constraint is not the case on
+the array when using a 12F or 16F.   This constraint is not the case on
 16F1/18F as linear addressing makes it easy to span banks because the
 SFRs are not making the problem (as with 12F/16F).
 

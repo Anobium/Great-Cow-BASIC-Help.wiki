@@ -54,9 +54,8 @@ class="strong">**Maximum Array Size**</span> section in
 
 `type` specifies the type of variable that is to be created. Different
 variable types can hold values over different ranges, and use different
-amounts of RAM. See the
-<a href="variables" class="link" title="Variables">Variables</a>
-article for more information.
+amounts of RAM. See the <a href="" class="link">Variables</a> article
+for more information.
 
 When multiple variables are included on the one line, Great Cow BASIC
 will set them all to the type that is specified at the end of the line.
@@ -101,8 +100,7 @@ in RAM.  \`At\` is mutually exclusive to `Alias` and therefore `At` and
 <span class="strong">**For more help,
 see:  **</span><a href="serprint" class="link" title="SerPrint">SerPrint</a>
 articles as these articales show how to use Dim to create string
-variables and
-<a href="variables" class="link" title="Variables">Variables</a>
-for more details in creating and managing strings lengths.
+variables and <a href="" class="link">Variables</a> for more details in
+creating and managing strings lengths.
 
 </div>

@@ -266,6 +266,22 @@ commencing your project.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><p>14</p></td>
+<td style="text-align: left;"><p>SDD1306 Twin Screen</p></td>
+<td style="text-align: left;"><p>0.96inch * 2</p></td>
+<td style="text-align: left;"><p>128 * 128</p></td>
+<td style="text-align: left;"><p>Small</p></td>
+<td style="text-align: left;"><p>Mono</p></td>
+<td style="text-align: left;"><p>OLED</p></td>
+<td style="text-align: left;"><p>I2C and SPI</p></td>
+<td style="text-align: left;"><p>PIC and AVR: Hardware and software I2C, and software SPI</p></td>
+<td style="text-align: left;"><p>RAM for Full Mode GLCD is 2048 bytes or Low Memory GLCD is 128 bytes or 0 bytes for Text GLCD Mode then add user variables for graphics mode. Typically operates at VCC 5. Always check voltage specifications Very good OLED display. Driver supports gaming. Minimum RAM required is 1024 bytes then add user variables for graphics mode.</p>
+<p>Display can operate in text mode only for low RAM microcontrollers</p></td>
+<td style="text-align: left;"><p>SPI requires 4 ports plus 3 ports. Typically 7 in total.</p>
+<p>I2C requires 2 ports.</p></td>
+<td style="text-align: left;"><p>Good OLED display, excellent value for money</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>15</p></td>
 <td style="text-align: left;"><p>SDD1306_32</p></td>
 <td style="text-align: left;"><p>0.96inch</p></td>
 <td style="text-align: left;"><p>128 * 32</p></td>
@@ -279,8 +295,8 @@ commencing your project.
 <p>I2C requires 2 ports.</p></td>
 <td style="text-align: left;"><p>Good OLED display, excellent value for money</p></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><p>15</p></td>
+<tr class="even">
+<td style="text-align: left;"><p>16</p></td>
 <td style="text-align: left;"><p>ST7920</p></td>
 <td style="text-align: left;"><p>2.9inch</p></td>
 <td style="text-align: left;"><p>128 * 64</p></td>
@@ -294,8 +310,8 @@ commencing your project.
 <td style="text-align: left;"><p>Requires 12 ports.</p></td>
 <td style="text-align: left;"><p>A very slow device.</p></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;"><p>16</p></td>
+<tr class="odd">
+<td style="text-align: left;"><p>17</p></td>
 <td style="text-align: left;"><p>HX8347G</p></td>
 <td style="text-align: left;"><p>2.2inch</p></td>
 <td style="text-align: left;"><p>240 * 320</p></td>
@@ -308,8 +324,8 @@ commencing your project.
 <td style="text-align: left;"><p>Controller requires 8 ports plus 5 control ports. Typically 13 in total with an UNO shield.</p></td>
 <td style="text-align: left;"><p>An very nice display</p></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><p>17</p></td>
+<tr class="even">
+<td style="text-align: left;"><p>18</p></td>
 <td style="text-align: left;"><p>SDD1331</p></td>
 <td style="text-align: left;"><p>0.96inch</p></td>
 <td style="text-align: left;"><p>96 * 48</p></td>
@@ -322,8 +338,8 @@ commencing your project.
 <td style="text-align: left;"><p>SPI requires typically 6 in total.</p></td>
 <td style="text-align: left;"><p>Very good color OLED display, excellent value for money</p></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;"><p>18</p></td>
+<tr class="odd">
+<td style="text-align: left;"><p>19</p></td>
 <td style="text-align: left;"><p>ILI9326</p></td>
 <td style="text-align: left;"><p>3.00inch</p></td>
 <td style="text-align: left;"><p>400 * 320</p></td>
@@ -338,8 +354,8 @@ commencing your project.
 <p><br />
 The LED connected is typically to ground. You can solder the GND connect to make the backlite permanently on.</p></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><p>19</p></td>
+<tr class="even">
+<td style="text-align: left;"><p>20</p></td>
 <td style="text-align: left;"><p>NT7108C</p></td>
 <td style="text-align: left;"><p>2.9 inch and less. various sizes</p></td>
 <td style="text-align: left;"><p>128 * 64</p></td>
@@ -354,8 +370,8 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>Requires 12 ports/connections.</p></td>
 <td style="text-align: left;"><p>These are medium cost mono devices.</p></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;"><p>20</p></td>
+<tr class="odd">
+<td style="text-align: left;"><p>21</p></td>
 <td style="text-align: left;"><p>T6963_64</p></td>
 <td style="text-align: left;"><p>4inches by 2inches</p></td>
 <td style="text-align: left;"><p>240 * 64</p></td>
@@ -370,8 +386,8 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>Requires 12 ports/connections.</p></td>
 <td style="text-align: left;"><p>These are medium cost mono devices.</p></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><p>21</p></td>
+<tr class="even">
+<td style="text-align: left;"><p>22</p></td>
 <td style="text-align: left;"><p>T6963_128</p></td>
 <td style="text-align: left;"><p>4inches by 2inches</p></td>
 <td style="text-align: left;"><p>240 * 128</p></td>
@@ -386,8 +402,8 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>Requires 12 ports/connections.</p></td>
 <td style="text-align: left;"><p>These are medium cost mono devices.</p></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;"><p>22</p></td>
+<tr class="odd">
+<td style="text-align: left;"><p>23</p></td>
 <td style="text-align: left;"><p>UC1601</p></td>
 <td style="text-align: left;"><p>4.00inch</p></td>
 <td style="text-align: left;"><p>132 * 22</p></td>
@@ -400,8 +416,8 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>Requires up to 5 ports/connections.</p></td>
 <td style="text-align: left;"><p>Low cost device</p></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><p>23</p></td>
+<tr class="even">
+<td style="text-align: left;"><p>24</p></td>
 <td style="text-align: left;"><p>SDD1351</p></td>
 <td style="text-align: left;"><p>1.50inch</p></td>
 <td style="text-align: left;"><p>128 * 128</p></td>
@@ -414,8 +430,8 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>SPI requires typically 6 in total.</p></td>
 <td style="text-align: left;"><p>Very good color OLED display, excellent value for money</p></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;"><p>24</p></td>
+<tr class="odd">
+<td style="text-align: left;"><p>25</p></td>
 <td style="text-align: left;"><p>Waveshare e-Paper</p></td>
 <td style="text-align: left;"><p>Various Size from 2.13 to 7.5 inches</p></td>
 <td style="text-align: left;"><p>104 * 112 to 640 * 384</p></td>
@@ -428,8 +444,8 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>SPI requires typically 6 in total.</p></td>
 <td style="text-align: left;"><p>Very good color e-Paper displays, excellent value for money Display can operate in text mode only for low RAM microcontrollers using SRAM solution.</p></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><p>25</p></td>
+<tr class="even">
+<td style="text-align: left;"><p>26</p></td>
 <td style="text-align: left;"><p>ST7789</p></td>
 <td style="text-align: left;"><p>2.0 Inch</p></td>
 <td style="text-align: left;"><p>240 * 240</p></td>
@@ -440,6 +456,20 @@ The NT7108C is very sensitive with respect to clock timing.   You may have to
 <td style="text-align: left;"><p>+VCC from 3v3. Always check voltage specifications</p></td>
 <td style="text-align: left;"><p>Very nice display.</p></td>
 <td style="text-align: left;"><p>SPI requires 3 ports (data, clock &amp; command/data) plus 1 port ( reset ). Typically 4 in total.</p></td>
+<td style="text-align: left;"><p>Good for cost and performance</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>27</p></td>
+<td style="text-align: left;"><p>ST7735R_160_80</p></td>
+<td style="text-align: left;"><p>1.8 Inch</p></td>
+<td style="text-align: left;"><p>160 * 80</p></td>
+<td style="text-align: left;"><p>Large</p></td>
+<td style="text-align: left;"><p>Color</p></td>
+<td style="text-align: left;"><p>TFT LCD</p></td>
+<td style="text-align: left;"><p>SPI</p></td>
+<td style="text-align: left;"><p>PIC and AVR: Hardware and software SPI</p></td>
+<td style="text-align: left;"><p>Typically operates only at VCC 3.3. Always check voltage specifications Very nice display.</p></td>
+<td style="text-align: left;"><p>SPI requires 4 ports plus 2 ports. Typically 6 in total.</p></td>
 <td style="text-align: left;"><p>Good for cost and performance</p></td>
 </tr>
 </tbody>

@@ -18,7 +18,7 @@ There are lots of ways to contribute to the Great Cow BASIC project:
 coding, testing, improving the build process and tools, or contributing
 to the documentation. This guide provides information that will not only
 help you get started as a Great Cow BASIC contributor, but that you wiil
-find useful to refer to even if you are already an experienced
+find useful to refer to EVEN if you are already an experienced
 contributor.
 
 <span class="strong">**Need Help?**</span>
@@ -29,7 +29,7 @@ difficulties getting involved or finding answers to your questions,
 please bring those questions to the forum via the discussion boards,
 where we can help you get started.
 
-We know even before you start contributing that getting set up to work
+We know EVEN before you start contributing that getting set up to work
 on Great Cow BASIC and finding a bug that is a good fit for your skills
 can be a challenge. We are always looking for ways to improve this
 process: making Great Cow BASIC more open, accessible, and easier to
@@ -38,8 +38,8 @@ documentation, or hit a barrier you cannot get around, please contact
 use via the discussion forum. We will solve hurdles for new contributors
 and make Great Cow BASIC better.
 
-This section addresses developing libraries but this guide is appropiate
-to any Great Cow BASIC development.
+This section addresses developing libraries but this guide is
+appropriate to any Great Cow BASIC development.
 
 The section covers the recommended programming style, Constants,
 Variables, Script syntax (gotchas) and tab usage.
@@ -111,32 +111,42 @@ constants*</span>**</span>
 
 The following rules are recommended.
 
-<div class="orderedlist">
+1 - All CONSTANTS are capitalized
 
-1.  All CONSTANTS are capitalized
-2.  Underscores are permitted in constant names within Scripts \*\*
-3.  No prefix is required when a CONSTANT is PUBLIC. A PUBLIC constant
-    is one that the user sets or the user can use.
-4.  Prefix CONSTANTS with SCRIPT\_ when the CONSTANT is used outside of
-    the library specific script section AND ARE NOT EXPOSED AS PUBLIC
-    Constants.
-5.  Prefix CONSTANTS with \_\_ (two underscores) when the CONSTANT is
-    ONLY used inside the library specific script section
-6.  For PUBLIC prefix CONSTANTS with the capability name, \_ (one
-    underscore) and then a meaningful title, as follows GLCD\_HEIGHT
-    SPISRAM\_TYPE
-7.  All scripts within a specific library should be the first major
-    section the library. Scripts within methods ( Sub, Functions) should
-    not be used.
-8.  All scripts within a specific library should be the first major
-    section the library. Scripts within methods ( Sub, Functions) should
-    not be used.
-9.  Other naming recommendations. Do not use underscores in subroutine,
-    function or variable names
+2 - Do not define a constant in a library unless required
 
-</div>
+3 - Create all library constants within a script ( see example below
+<span class="strong">**Constrain a Constant Example**</span> on how to
+constrain a constant)
 
-<span class="strong">**<span class="emphasis">*Example
+2 - Underscores are permitted in constant names within Scripts \*\*
+
+3 - No prefix is required when a CONSTANT is PUBLIC. A PUBLIC constant
+is one that the user sets or the user can use.
+
+4 - Prefix CONSTANTS with SCRIPT\_ when the CONSTANT is used outside of
+the library specific script section AND ARE NOT EXPOSED AS PUBLIC
+Constants.
+
+5 - Prefix CONSTANTS with \_\_ (two underscores) when the CONSTANT is
+ONLY used inside the library specific script section
+
+6 - For PUBLIC prefix CONSTANTS with the capability name, \_ (one
+underscore) and then a meaningful title, as follows GLCD\_HEIGHT
+SPISRAM\_TYPE
+
+7 - All scripts within a specific library should be the first major
+section the library. Scripts within methods ( Sub, Functions) should not
+be used.
+
+8 - All scripts within a specific library should be the first major
+section the library. Scripts within methods ( Sub, Functions) should not
+be used.
+
+9 - Other naming recommendations. Do not use underscores in subroutine,
+function or variable names
+
+<span class="strong">**<span class="emphasis">*Example script within a
 library*</span>**</span>
 
 ``` screen
@@ -149,7 +159,7 @@ library*</span>**</span>
           #ENDSCRIPT
 ```
 
-<span class="strong">**<span class="emphasis">*Usage
+<span class="strong">**<span class="emphasis">*Simple
 Example*</span>**</span>
 
 ``` screen
@@ -159,7 +169,7 @@ Example*</span>**</span>
             SCRIPT_LCD_CHECKBUSYFLAG = TRUE
      #ENDSCRIPT
 
-     'user code or code outside of script
+     'usage within user code or code outside of script
      #IF SCRIPT_LCD_CHECKBUSYFLAG = TRUE
            WaitForReady    'Call subroutine to poll busy flag
            set LCD_RW OFF  'Write mode
@@ -167,7 +177,74 @@ Example*</span>**</span>
      WAIT SCRIPT_LCDPOSTWRITEDELAY us
 ```
 
-<span class="strong">**VARIABLES**</span>
+<span class="strong">**<span class="emphasis">*Create Constant
+Example*</span>**</span>
+
+Background:  All constants are always processed, regardless of where
+they are placed in the user code or library.   This includes any
+constant defined anywhere in user code or any library - the constant
+will be processed and the constant will be defined.   The only method to
+constrain a constant is via a script.  
+
+The following code segment will not constrain the constant.   The
+constant `MYCONSTANT` will be created.  The `#IFDEF PIC` will not
+constrain even if an AVR or LGT chip.
+
+``` screen
+    #IFDEF PIC
+          #DEFINE MYCONSTANT 255
+    #ENDIF
+```
+
+The recommended method follows. The constant will only be created when a
+PIC.
+
+``` screen
+    #SCRIPT
+      IF PIC then
+          MYCONSTANT  = 255
+       End IF
+    #ENDSCRIPT
+```
+
+<span class="strong">**<span class="emphasis">*Constrain a Constant
+Example*</span>**</span>
+
+An example to constrain a constant is to test if a user constant is
+define in the user source program.   In this example the constant
+`SENDALOW` is defined in user source program.  
+
+<div class="itemizedlist">
+
+-   If yes, then define the library specific constants.  
+-   If no, then do not define the library specific constants.  
+
+</div>
+
+Using the method below defines constants only when the user requires the
+constants assuming they have defined `SENDALOW` in the user source
+program.
+
+``` screen
+    #SCRIPT
+         IF SENDALOW then
+                NONE = 0 : ODD = 1 : EVEN = 2 : NORMAL = 0 : INVERT = 1
+                WAITFORSTART = 128 : SERIALINITDELAY = 5
+         END IF
+
+         IF SENDALOW then
+                NONE = 0 : ODD = 1 : EVEN = 2 : NORMAL = 0 : INVERT = 1
+                WAITFORSTART = 128 : SERIALINITDELAY = 5
+         END IF
+
+         IF SENDALOW then
+                NONE = 0 : ODD = 1 : EVEN = 2 : NORMAL = 0 : INVERT = 1
+                WAITFORSTART = 128 : SERIALINITDELAY = 5
+         END IF
+    #ENDSCRIPT
+```
+
+<span class="strong">**SCRIPTS VARIABLES**</span>
 
 Scripting has the concept of variable that can be used within the
 script.   The variables are NOT available as variables to a user program

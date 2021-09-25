@@ -324,6 +324,16 @@ operation of the hardware RS232 routines:
 <p>To disable this delay between characters …​ Use #define <code class="literal">USART_DELAY  0 MS</code>, or, To disable this delay between characters …​ Use #define <code class="literal">USART_DELAY  OFF</code></p></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><p><code class="literal">CHECK_USART_BAUD_RATE</code></p></td>
+<td style="text-align: left;"><p>Instruct the compiler to show the real BPS to be used</p></td>
+<td style="text-align: left;"><p>Not the default operation</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><code class="literal">ISSUE_CHECK_USART_BAUD_RATE_WARNING</code></p></td>
+<td style="text-align: left;"><p>Instruct the compiler to show BPS calculation errors</p></td>
+<td style="text-align: left;"><p>Not the default operation</p></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><p><code class="literal">SerPrintCR</code></p></td>
 <td style="text-align: left;"><p>Causes a Carriage return to be sent after every HserPrint automatically.</p></td>
 <td style="text-align: left;"><p>No parameter needed. User “#defining” it implements the action</p></td>

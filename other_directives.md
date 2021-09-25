@@ -206,17 +206,66 @@ architecture.
 
 <div class="informaltable">
 
-| <span class="strong">**ChipFamily Value**</span> | <span class="strong">**Microcontroller Characteristics**</span>                                                                                                            |
-|:-------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 100                                              | AVR core version V0E class microcontrollers                                                                                                                                |
-| 110                                              | AVR core version V1E class microcontrollers                                                                                                                                |
-| 120                                              | AVR core version V2E class microcontrollers                                                                                                                                |
-| 121                                              | AVR core version AVR8L, also called AVRrc, reduced core class microcontrollers. ATTiny4-5-9-10 and ATTiny102-104 with only 16 GPR’s from r16-r31 and only 54 instructions. |
-| 130                                              | AVR core version V3E class microcontrollers but essentially the mega32u6 only                                                                                              |
-| 12                                               | Baseline devices. 12 Bit instruction set                                                                                                                                   |
-| 15                                               | Mid-range core devices. 14 Bit instruction set with enhanced instruction set class                                                                                         |
-| 15 plus familyVariant=1                          | Mid-range core devices. 14 Bit instruction set with enhanced instruction set and with large memory capability class                                                        |
-| 16                                               | High end core devices. 16 Bit instruction set, memory addressing architecture and an extended instruction set.                                                             |
+<table data-border="1">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="strong"><strong>ChipFamily Value</strong></span></th>
+<th style="text-align: left;"><span class="strong"><strong>Microcontroller Characteristics</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p>100</p></td>
+<td style="text-align: left;"><p>AVR core version V0E class microcontrollers</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>110</p></td>
+<td style="text-align: left;"><p>AVR core version V1E class microcontrollers</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>120</p></td>
+<td style="text-align: left;"><p>AVR core version V2E class microcontrollers</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>121</p></td>
+<td style="text-align: left;"><p>AVR core version AVR8L, also called AVRrc, reduced core class microcontrollers. ATTiny4-5-9-10 and ATTiny102-104 with only 16 GPR’s from r16-r31 and only 54 instructions.</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>122</p></td>
+<td style="text-align: left;"><p>LGT microcontrollers.</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>130</p></td>
+<td style="text-align: left;"><p>AVR core version V3E class microcontrollers but essentially the mega32u6 only</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>12</p></td>
+<td style="text-align: left;"><p>Baseline devices. 12 Bit instruction set</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>15</p></td>
+<td style="text-align: left;"><p>Mid-range core devices. 14 Bit instruction set with enhanced instruction set class</p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p>15 plus familyVariant=1</p></td>
+<td style="text-align: left;"><p>Mid-range core devices. 14 Bit instruction set with enhanced instruction set and with large memory capability class</p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>16</p></td>
+<td style="text-align: left;"><p>High end core devices. 16 Bit instruction set, memory addressing architecture and an extended instruction set.</p>
+<p>Chip family 16 also have a sub chip family Constant.   These constants are shown below:</p>
+<p>    ChipFamily18FxxQ10 = 16100</p>
+<p>    ChipFamily18FxxQ43 = 16101</p>
+<p>    ChipFamily18FxxQ41 = 16102</p>
+<p>    ChipFamily18FxxK42 = 16103</p>
+<p>    ChipFamily18FxxK40 = 16104</p>
+<p>    ChipFamily18FxxQ40 = 16105</p>
+<p>    ChipFamily18FxxQ84 = 16106</p>
+<p>    ChipFamily18FxxK83 = 16107</p>
+<p>    ChipFamily18FxxQ83 = 16108</p></td>
+</tr>
+</tbody>
+</table>
 
 </div>
 

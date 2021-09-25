@@ -67,7 +67,7 @@ set.
 
      PRINT "Great Cow BASIC"
      Locate 1,0
-     PRINT "@2019"
+     PRINT "@2021"
      Wait 4 s
 
       DO Forever

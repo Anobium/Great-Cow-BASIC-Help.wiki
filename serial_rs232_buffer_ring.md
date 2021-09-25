@@ -39,6 +39,8 @@ buffer change the variables to words.
 
     ' Add PPS if appropiate for your chip
     ' [change to your config] This is the config for a serial terminal
+
+    ' assumes USART1
     ' turn on the RS232 and terminal port.
     ' Define the USART settings
     #DEFINE USART_BAUD_RATE 9600
@@ -46,6 +48,9 @@ buffer change the variables to words.
     'This assumes you are using an ANSI compatible terminal.  Use PUTTY.EXE it is very easy to use.
 
     '   Main program
+
+    'Wait for terminal to settle
+    wait 3 s
 
     'Create the supporting variables
     Dim next_in As Byte
@@ -122,6 +127,9 @@ buffer change the variables to words.
         #ENDIF
         #IFDEF BIT( U1RXIE )
             On Interrupt UART1ReceiveInterrupt Call readUSART
+        #ENDIF
+        #IFDEF AVR
+            On Interrupt UsartRX1Ready Call readUSART
         #ENDIF
 
     End Sub

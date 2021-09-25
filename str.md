@@ -98,7 +98,7 @@ strings.
     '''  IDE: GCB@SYN
     '''
     '''  Board: Xpress Evaluation Board
-    '''  Date: June 2016
+    '''  Date: June 2021
     '''
     ' ----- Configuration
       'Chip Settings.

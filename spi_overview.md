@@ -108,7 +108,7 @@ high-to-low clock transition.
 
     FastHWSPITransfer( _OutByte_ )
 
-    #define HWSPIMode MASTERULTRAFAST       'MASTERSLOW | MASTER | MASTERFAST | MASTERULTRAFAST for specific AVRs only.
+    #define HWSPIMode MASTERULTRAFAST       'MASTERSLOW | MASTER | MASTERFAST | MASTERULTRAFAST for specific AVRs only | MasterSSPADDMode for specific PICs SSPADD support
                                             'Defaults to MASTERFAST when microcontroller frequency less or equal to 32 mhz
                                             'Defaults to MASTER when microcontroller frequency more than 32 mhz.
 ```
@@ -153,7 +153,8 @@ when microcontroller frequency more than 32 mhz.
 The options for `HWSPIMode` are:
 
 `MASTERSLOW`, or, `MASTER` or `MASTERFAST` or `MASTERULTRAFAST` for
-specific AVRs only.
+specific AVRs only or `MasterSSPADDMode` for specific PICs SSPADD
+support
 
 This constant sets the library to the desire SPI fequency, therefore
 enable adaption of the SPI frequency without have to change the library.
