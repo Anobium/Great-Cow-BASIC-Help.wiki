@@ -35,6 +35,50 @@ variables, see Concatenated String Constraint below.
 Concatenation joins the elements of a specified values using the
 specified separator between each variable.
 
+<div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;">
+
+### Warning
+
+Using concatenation with commands like HSerPrint, Print the compiler
+will create a system string variable.  Examples of two strings constants
+( HSerPrint "123"+"456" may yield incorrect results.  See the use of
+SYSDEFAULTCONCATSTRING below  Without using SYSDEFAULTCONCATSTRING there
+is a risk that the compiler does not allocate sufficient RAM to hold the
+concatenated string.   The resulting string may be corrupted as the size
+of the system string variable if not set using SYSDEFAULTCONCATSTRING
+within the source program.
+
+</div>
+
+<span class="strong">**Set a specific size of compiler created system
+string variable**</span>
+
+Use the following to set the size of compiler created system string
+variable.  
+
+The compiler will create system string variables when you concatenate on
+a commands line like `HSerPrint`, `Print` and many others commands.  
+Using concatenate with a command is bad practice, using a lot of RAM and
+may create a number of system string variables.   It is recommended to
+define a string (of a known length), concatenate using an assignment
+then use the string.  
+
+This constraint does not apply using concatenation as an assignment.  
+
+To control the size of system string variable use the following.   Also,
+use this constant to set the size when the compiler does not create a
+system string variable.  
+
+``` screen
+    'Define the constant to control the size of system created string variables called SYSSTRINGPARAM1, SYSSTRINGPARAM2 etc.
+    Use #DEFINE  SYSDEFAULTCONCATSTRING  4
+
+    'Then, use
+    HSerPrint "A"+"123"   'will print A123. Without the SYSDEFAULTCONCATSTRING constant some microcontrollers may corrupt the result of the concatentation.
+```
+
+  
+  
 <span class="strong">**Example 1:**</span>
 
 ``` screen

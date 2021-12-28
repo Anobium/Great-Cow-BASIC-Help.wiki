@@ -63,6 +63,25 @@ example), so these are not really needed. However, you may see them in
 some older examples or programs, and the `10us` units are sometimes the
 shortest delay that will work accurately.
 
+<div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;">
+
+### Warning
+
+<span class="strong">**PIC Devices Only**</span>  
+MS Delays at Clock frequency’s below 28kHz are not supported and will
+silently fail.  
+US Delays at Clock frequency’s below 250kHz are not supported and will
+silently fail.  
+US Delays at lower Clock frequency’s is accurate ONLY when nn is
+divisible by 4. This is caused by the minimum ASM delay loop being a
+specific number of instructions.  
+US Delays at lower Clock frequency’ when not divisible by 4 will
+silently accept the nn value and incorrect delays will be produced.  
+Delays at Clock frequency’s below 500kHz may be impacted by previous
+instructions; testing of actual delays is advised.  
+
+</div>
+
 <span class="strong">**Example:**</span>
 
 ``` screen

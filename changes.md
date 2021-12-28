@@ -31,13 +31,13 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><p>ASCIIDOCs rendered</p></td>
-<td style="text-align: center;"><p>2021-09-25<br />
-09:45:46 GMT Summer Time</p></td>
+<td style="text-align: center;"><p>2021-11-16<br />
+06:40:10 GMT Standard Time</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><p>Master ToC information</p></td>
 <td style="text-align: center;"><p>2021-09-25<br />
-09:27:56 GMT Summer Time</p></td>
+08:27:56 GMT Summer Time</p></td>
 </tr>
 </tbody>
 </table>

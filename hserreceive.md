@@ -31,13 +31,23 @@ HSerReceive.
     HSerReceive (_user_byte_variable_)
 ```
 
-<span class="strong">**<span class="emphasis">*Used as
-function:*</span>**</span>
+or, used as function.
 
 ``` screen
   user_byte_variable = HSerReceive  'Supports only USART1
   user_byte_variable = HSerReceive1 'Supports only USART1
   user_byte_variable = HSerReceive2 'Supports only USART2
+```
+
+or, used to support assigning of received byte to word (or other
+multi-byte variables).  Note the use of casting to ensure the
+`HSerReceive` uses byte addressing.
+
+``` screen
+  Dim dbAdr as Word
+
+  HSerReceive [byte]dbAdr_H
+  HSerReceive [byte]dbAdr
 ```
 
 For other comports use Function `HSerReceiveFrom`
