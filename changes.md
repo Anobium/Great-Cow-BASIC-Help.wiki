@@ -31,8 +31,8 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><p>ASCIIDOCs rendered</p></td>
-<td style="text-align: center;"><p>2021-11-16<br />
-06:40:10 GMT Standard Time</p></td>
+<td style="text-align: center;"><p>2022-01-09<br />
+09:28:39 GMT Standard Time</p></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><p>Master ToC information</p></td>
